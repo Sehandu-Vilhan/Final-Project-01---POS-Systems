@@ -557,3 +557,79 @@
   transform: scale(0.95);
   transition-duration: .5s;
 }
+
+
+
+
+
+
+
+
+/* ===== Price + Add button on the same line ===== */
+.card__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.card__add {
+    padding: 0.35rem 0.9rem;
+    background: #d22b2b;
+    color: #fff;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.card__add:hover {
+    background: #fff;
+    color: #d22b2b;
+    border-color: #d22b2b;
+}
+
+/* ===== Cart icon, top right ===== */
+.navbar__cart {
+    position: relative;
+    order: 2;
+    margin-left: auto;          /* pushes it to the right on phones */
+    padding: 0.5rem 0.75rem;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.navbar__toggle { order: 3; }   /* hamburger goes after the cart on phones */
+
+.cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: none;              /* hidden until something is added */
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #d22b2b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+.cart-count.pop { animation: cart-pop 0.25s ease; }
+
+@keyframes cart-pop {
+    0%   { transform: scale(0.5); }
+    100% { transform: scale(1); }
+}
+
+@media (min-width: 768px) {
+    .navbar__cart { margin-left: 0.75rem; }   /* the menu already pushes right on desktop */
+}
