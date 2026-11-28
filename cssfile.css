@@ -66,7 +66,16 @@
             animation: gradient-animation var(--animation-speed-gradient) ease infinite;
         }
 
-        /* Full width so the menu can reach the exact right edge */
+
+
+
+
+
+
+
+
+
+        
         .navbar__container {
             display: flex;
             justify-content: space-between;
@@ -157,10 +166,10 @@
             border-radius: 4px;
         }
 
-        @media (min-width: 768px) {
+        /* @media (min-width: 768px) {
             .navbar__toggle {
                 display: none;
-            }
+            } */
 
             /* margin-left: auto pushes the entire nav group to the far-right edge */
             .navbar__menu {
@@ -632,4 +641,82 @@
 
 @media (min-width: 768px) {
     .navbar__cart { margin-left: 0.75rem; }   /* the menu already pushes right on desktop */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Cart icon: rests in the navbar, follows you when you scroll ===== */
+.navbar__cart {
+    position: fixed;                                   /* this is the magic line */
+    top: calc((var(--navbar-height) - 48px) / 2);      /* centres it in the navbar */
+    right: 1rem;
+    z-index: 1002;                                     /* above everything */
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--grad-color-4);                   /* dark circle so you can see it on white */
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.navbar__cart:hover {
+    transform: scale(1.1);
+}
+
+/* leaves room on the right of the navbar so the menu/hamburger doesn't sit under the cart */
+.navbar__container {
+    padding-right: 4.5rem;
+}
+
+.cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: none;              /* hidden until something is added */
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #d22b2b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: none;
+}
+
+.cart-count.pop { animation: cart-pop 0.25s ease; }
+
+@keyframes cart-pop {
+    0%   { transform: scale(0.5); }
+    100% { transform: scale(1); }
 }
