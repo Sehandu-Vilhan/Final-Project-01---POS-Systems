@@ -1,56 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cart</title>
+    <title>Your Cart - ThreadLine</title>
     <link rel="stylesheet" href="cssfile.css">
-
+    <link rel="stylesheet" href="cart.css">
 </head>
 
-
-
-
-
-
-
 <body>
-
-
-
-
     <header class="navbar">
-        <div class="navbar__container">
-            <a href="#" class="navbar__brand" aria-label="ThreadLine home">
+        <div class="navbar__container cart-header">
+            <a href="index.html" class="navbar__brand" aria-label="ThreadLine home">
                 <img src="img/logo.png" alt="ThreadLine" class="navbar__logo">
             </a>
+            <a href="index.html" class="cart-back">&larr; Continue shopping</a>
+        </div>
+    </header>
 
-            <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu"
-                aria-expanded="false">
-                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-            </button>
+    <main class="cart-page">
+        <h1 class="cart-page__title">Your Cart</h1>
 
-            <nav id="navbarMenu" class="navbar__menu" aria-label="Main navigation">
-                <ul class="navbar__list">
-                    <li class="navbar__item"><a href="index.html" class="navbar__link">Home</a></li>
-                    <li class="navbar__item"><a href="#" class="navbar__link">Products</a></li>
-                    <li class="navbar__item"><a href="#" class="navbar__link">Showcase</a></li>
-                    <li class="navbar__item navbar__item--cta">
-                        <a href="#" class="navbar__link navbar__link--cta">Sign Up</a>
-                    </li>
-                </ul>
-            </nav>
+        <div class="cart-layout">
 
+            <section class="cart-items" id="cartItems" aria-label="Items in your cart"></section>
 
+            <aside class="cart-summary" id="cartSummary" aria-label="Order summary">
+                <h2>Order summary</h2>
+                <div class="cart-summary__row">
+                    <span>Items</span>
+                    <span id="summaryCount">0</span>
+                </div>
+                <div class="cart-summary__row cart-summary__row--total">
+                    <span>Total</span>
+                    <span id="summaryTotal">$0.00</span>
+                </div>
+                <button class="cart-btn cart-btn--checkout" id="checkoutBtn" type="button">Checkout</button>
+                <button class="cart-btn cart-btn--clear" id="clearBtn" type="button">Clear cart</button>
+            </aside>
 
+        </div>
+    </main>
 
-
-
-
-
-
-
-
-    
+    <script src="javaforcart.js"></script>
 </body>
+
 </html>
