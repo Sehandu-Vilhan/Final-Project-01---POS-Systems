@@ -10,71 +10,26 @@ let cart = JSON.parse(localStorage.getItem("threadlineCart")) || [];
 
 
 
-         // Save cart whenever it changes
-        function saveCart() {
-            localStorage.setItem("threadlineCart", JSON.stringify(cart));
-        }
+// Save cart whenever it changes
+function saveCart() {
+    localStorage.setItem("threadlineCart", JSON.stringify(cart));
+}
 
 
 
 
 
 
-             // update navbar cart count
+// update navbar cart count
 
-        function updateCartCount() {
-            const cartBadge = document.getElementById("cartCount");
+function updateCartCount() {
+    const cartBadge = document.getElementById("cartCount");
 
-            if (cartBadge) {
-                cartBadge.textContent = cart.length;
-                cartBadge.style.display = cart.length > 0 ? "flex" : "none";
-            }
-        }
-
-
-
-
-
-
-
-        document.addEventListener("click", function(e) {
-
-            const btn = e.target.closest(".card__add");
-
-            if (!btn) return;
-
-            e.preventDefault();
-            e.stopPropagation();
-
-
-
-            const product = {
-                name: btn.dataset.name,
-                price: Number(btn.dataset.price),
-                image: btn.closest(".card").querySelector(".card__img--main").src,
-                selected: true
-            };
-
-
-
-            cart.push(product);
-
-            saveCart();
-            updateCartCount();
-
-
-
-
-            const cartBadge = document.getElementById("cartCount");
-
-            
-                    if (cartBadge) {
-                        cartBadge.classList.remove("pop");
-                        void cartBadge.offsetWidth;
-                        cartBadge.classList.add("pop");
-                    }
-
-        });
+    if (cartBadge) {
+        cartBadge.textContent = cart.length;
+        cartBadge.style.display = cart.length > 0 ? "flex" : "none";
+    }
+}
 
 
 
@@ -82,7 +37,57 @@ let cart = JSON.parse(localStorage.getItem("threadlineCart")) || [];
 
 
 
-// Display products on cart page
+document.addEventListener("click", function (e) {
+
+    const btn = e.target.closest(".card__add");
+
+    if (!btn) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+
+
+    const product = {
+        name: btn.dataset.name,
+        price: Number(btn.dataset.price),
+        image: btn.closest(".card").querySelector(".card__img--main").src,
+        selected: true
+    };
+
+
+
+    cart.push(product);
+
+    saveCart();
+    updateCartCount();
+    
+    // console.log(updateCartCount);
+    
+
+
+
+    const cartBadge = document.getElementById("cartCount");
+
+
+    if (cartBadge) {
+        cartBadge.classList.remove("pop");
+        void cartBadge.offsetWidth;
+        cartBadge.classList.add("pop");
+    }
+
+});
+
+
+
+
+
+
+
+// display product      cart page
+
+
+
 function displayCart() {
 
     const cartItems = document.getElementById("cartItems");
@@ -91,7 +96,7 @@ function displayCart() {
 
     cartItems.innerHTML = "";
 
-    cart.forEach(function(product, index) {
+    cart.forEach(function (product, index) {
 
         const card = document.createElement("div");
         card.className = "cart-item";
@@ -113,7 +118,9 @@ function displayCart() {
 
         info.append(name, price);
 
-        // Checkbox
+        //        5555555555555555555555555              Checkboox               ********************** 
+
+
         const label = document.createElement("label");
         label.className = "checkbox";
 
@@ -133,18 +140,30 @@ function displayCart() {
             </div>
         `;
 
-        // Change selection
-        label.querySelector("input").addEventListener("change", function() {
+
+        label.querySelector("input").addEventListener("change", function () {
             cart[index].selected = this.checked;
             saveCart();
             updateTotal();
         });
+ 
 
-        // Delete button
+
+        // 5555555555555555555555555555555555555555555555555555555555555555555555
+
+
+
+
+
+
+        // delete button
+
+
+
         const deleteBtn = document.createElement("button");
         deleteBtn.className = "cart-delete";
         deleteBtn.textContent = "×";
-        deleteBtn.addEventListener("click", function() {
+        deleteBtn.addEventListener("click", function () {
             cart.splice(index, 1);
             saveCart();
             displayCart();
@@ -157,6 +176,10 @@ function displayCart() {
 
     });
 
+
+
+
+
     if (cart.length === 0) {
         cartItems.textContent = "Your cart is empty.";
     }
@@ -165,7 +188,17 @@ function displayCart() {
 }
 
 
-// Calculate selected products only
+
+
+
+
+
+// count select    products only
+
+
+
+
+
 function updateTotal() {
 
     const totalElement = document.getElementById("cartTotal");
@@ -174,7 +207,7 @@ function updateTotal() {
 
     let total = 0;
 
-    cart.forEach(function(product) {
+    cart.forEach(function (product) {
         if (product.selected) {
             total += product.price;
         }
@@ -182,6 +215,9 @@ function updateTotal() {
 
     totalElement.textContent = "$" + total.toFixed(2);
 }
+
+
+
 
 
 // Run when page loads
