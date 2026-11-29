@@ -1,9 +1,20 @@
+console.log("4444");
+
+
+
+
+
+
+
+
+
+
 
 
 let cart = JSON.parse(localStorage.getItem("threadlineCart")) || [];
 
 
-
+// console.log("Cart loaded:", cart);
 
 
 
@@ -13,6 +24,12 @@ let cart = JSON.parse(localStorage.getItem("threadlineCart")) || [];
 // save cart whenever it change    
 function saveCart() {
     localStorage.setItem("threadlineCart", JSON.stringify(cart));
+
+// f
+
+
+
+
 }
 
 
