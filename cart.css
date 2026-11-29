@@ -250,3 +250,251 @@
         align-items: center;
     }
 }
+
+
+
+
+
+
+
+
+
+/* 5555555555555555555555555555555555555555555555555555555555555555555555555555555555  cart ceck boxxxxxxxx  */
+
+
+
+/* From Uiverse.io by andrew-manzyk */ 
+.checkbox {
+  --checkbox-color: black;
+  --checkmark-color: limegreen;
+  --checkbox-size: 1.5rem;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--checkbox-size);
+  font-weight: 600;
+  color: var(--checkbox-color);
+}
+
+.checkbox input {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  opacity: 0;
+}
+
+.checkbox .checkmark {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--checkbox-size) / 2.5);
+  opacity: 0.7;
+  transition: opacity 150ms ease;
+}
+
+.checkbox .checkmark:hover {
+  opacity: 0.85;
+}
+
+.checkbox input:checked ~ .checkmark {
+  opacity: 1;
+}
+
+.checkbox .checkmark svg {
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+}
+
+.checkbox .checkmark svg rect {
+  stroke-dasharray: 88 0;
+  stroke-dashoffset: 73;
+  transition: stroke-dasharray 100ms ease;
+}
+
+.checkbox input:checked ~ .checkmark svg rect {
+  stroke-dasharray: 80 18;
+}
+
+.checkbox .checkmark svg polyline {
+  stroke-dasharray: 0 30;
+  stroke-dashoffset: 1;
+  color: var(--checkmark-color);
+  transition: stroke-dasharray 150ms ease;
+}
+
+.checkbox input:checked ~ .checkmark svg polyline {
+  stroke-dasharray: 30 30;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Main cart area */
+.cart-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.cart-title {
+    margin-bottom: 30px;
+}
+
+/* Products and summary layout */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 25px;
+    align-items: start;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual product card */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+}
+
+/* Small product image */
+.cart-item__image {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Product information */
+.cart-item__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item__name {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.cart-item__price {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Checkbox */
+.checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.checkbox input {
+    display: none;
+}
+
+.checkmark {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #555;
+}
+
+.checkmark svg {
+    width: 24px;
+    height: 24px;
+    color: #888;
+}
+
+.checkbox input:checked + .checkmark {
+    color: #16834a;
+}
+
+.checkbox input:checked + .checkmark svg {
+    color: #16834a;
+}
+
+/* Delete button */
+.cart-delete {
+    border: none;
+    background: transparent;
+    color: #e53935;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Order summary */
+.cart-summary {
+    padding: 22px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+}
+
+.cart-summary h2 {
+    margin-bottom: 20px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    cursor: pointer;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .cart-item__image {
+        width: 65px;
+        height: 65px;
+    }
+
+    .cart-item__name {
+        font-size: 13px;
+    }
+}
