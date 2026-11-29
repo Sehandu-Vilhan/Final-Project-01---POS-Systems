@@ -1,3 +1,5 @@
+
+
 let cartCount = 0;
 const cartBadge = document.getElementById('cartCount');
 
@@ -22,3 +24,26 @@ document.addEventListener('click', function (e) {
 
 
 
+
+
+let cart = [];
+
+let addButtons = document.querySelectorAll(".card__add");
+
+addButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        let product = {
+            name: button.dataset.name,
+            price: Number(button.dataset.price),
+            image: button.closest(".card").querySelector(".card__img--main").src
+        };
+
+        cart.push(product);
+
+        console.log(cart);
+
+    });
+
+});
