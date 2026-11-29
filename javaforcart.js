@@ -240,3 +240,38 @@ function updateTotal() {
 
 updateCartCount();
 displayCart();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const clearBtn = document.querySelector(".button");
+
+if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+
+        console.log("Clear Cart button clicked");
+
+        cart = [];
+
+        saveCart();
+        displayCart();
+        updateCartCount();
+
+        console.log("All cart products deleted:", cart);
+
+    });
+}
