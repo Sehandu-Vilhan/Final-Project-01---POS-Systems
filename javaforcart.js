@@ -10,7 +10,7 @@ let cart = JSON.parse(localStorage.getItem("threadlineCart")) || [];
 
 
 
-// Save cart whenever it changes
+// save cart whenever it change    
 function saveCart() {
     localStorage.setItem("threadlineCart", JSON.stringify(cart));
 }
@@ -62,7 +62,7 @@ document.addEventListener("click", function (e) {
     saveCart();
     updateCartCount();
     
-    // console.log(updateCartCount);
+    console.log(updateCartCount);
     
 
 
@@ -220,6 +220,6 @@ function updateTotal() {
 
 
 
-// Run when page loads
+
 updateCartCount();
 displayCart();
