@@ -251,11 +251,7 @@ displayCart();
 
 
 
-
-
-
-
-
+// delete all     cart    tttttttttttttttttttttttttttttttttttttt            
 
 
 const clearBtn = document.querySelector(".button");
