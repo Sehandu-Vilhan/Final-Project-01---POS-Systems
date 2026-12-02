@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
 
         :root {
             --grad-color-1: #ee7752;
@@ -19,7 +21,7 @@
             --animation-speed-gradient: 15s;
         }
 
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
 
         *, *::before, *::after {
             box-sizing: border-box;
@@ -166,86 +168,82 @@
             border-radius: 4px;
         }
 
-        /* @media (min-width: 768px) {
-            .navbar__toggle {
-                display: none;
-            } */
+        @media (min-width: 768px) {
+    .navbar__toggle {
+        display: none;
+    }
 
-            /* margin-left: auto pushes the entire nav group to the far-right edge */
-            .navbar__menu {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                position: static;
-                width: auto;
-                margin-left: auto;
-                background: none;
-                box-shadow: none;
-                z-index: auto;
-            }
+    /* Push the navigation group to the right on desktop */
+    .navbar__menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        position: static;
+        width: auto;
+        margin-left: auto;
+        background: none;
+        box-shadow: none;
+        z-index: auto;
+    }
 
-            .navbar__list {
-                display: flex;
-                align-items: center;
-                gap: 0.5rem;
-            }
+    .navbar__list {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
 
-            .navbar__link {
-                padding: 0.5rem 1rem;
-                border-radius: 8px;
-                transition: background-color var(--transition-speed) ease;
-            }
+    .navbar__link {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: background-color var(--transition-speed) ease;
+    }
 
-            .navbar__link:hover,
-            .navbar__link:focus {
-                background-color: var(--color-link-highlight);
-            }
+    .navbar__link:hover,
+    .navbar__link:focus {
+        background-color: var(--color-link-highlight);
+    }
 
-            /* --- CTA Button with Gradient Border --- */
-            .navbar__item--cta {
-                margin-left: 0.75rem;
-            }
+    .navbar__item--cta {
+        margin-left: 0.75rem;
+    }
 
-            .navbar__link--cta {
-                position: relative;
-                background-color: var(--color-cta-bg);
-                color: var(--color-text-on-grad);
-                font-weight: var(--font-weight-bold);
-                padding: 0.75rem 1.5rem;
-                text-shadow: none;
-                border: 2px solid transparent;
-                border-radius: 8px;
-                transition: background-color var(--transition-speed) ease;
-                z-index: 1;
-            }
+    .navbar__link--cta {
+        position: relative;
+        background-color: var(--color-cta-bg);
+        color: var(--color-text-on-grad);
+        font-weight: var(--font-weight-bold);
+        padding: 0.75rem 1.5rem;
+        text-shadow: none;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        transition: background-color var(--transition-speed) ease;
+        z-index: 1;
+    }
 
-            .navbar__link--cta::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                right: 0;
-                bottom: 0;
-                left: 0;
-                z-index: -1;
-                margin: -2px;
-                border-radius: inherit;
-                background: linear-gradient(-45deg, var(--grad-color-1), var(--grad-color-2), var(--grad-color-3), var(--grad-color-4));
-                background-size: 400% 400%;
-                animation: gradient-animation var(--animation-speed-gradient) ease infinite;
-            }
+    .navbar__link--cta::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        margin: -2px;
+        border-radius: inherit;
+        background: linear-gradient(-45deg, var(--grad-color-1), var(--grad-color-2), var(--grad-color-3), var(--grad-color-4));
+        background-size: 400% 400%;
+        animation: gradient-animation var(--animation-speed-gradient) ease infinite;
+    }
 
-            .navbar__link--cta:hover,
-            .navbar__link--cta:focus {
-                background-color: transparent;
-            }
-        }
+    .navbar__link--cta:hover,
+    .navbar__link--cta:focus {
+        background-color: transparent;
+    }
+}
 
-        @media (prefers-reduced-motion: reduce) {
+/* @media (prefers-reduced-motion: reduce) {
             .navbar,
             .navbar__link--cta::before {
                 animation: none;
             }
-        }
+        } */
 
 
 
@@ -290,114 +288,6 @@
     gap: 2.5rem;
     align-content: start;
 }
-
-/* ================= PRODUCT CARD ================= */
-.card {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    background: #ffffff;
-    border: 1px solid #e2e2e2;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    transition: all 0.4s;
-    cursor: pointer;
-    font-size: 0;            /* hides the back text until hover */
-}
-
-.card:hover,
-.card:focus-visible {
-    transform: scale(1.05);
-    border-radius: 15px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    outline: none;
-}
-
-/* Front: your clothes image */
-.first-content {
-    width: 100%;
-    height: 100%;
-    opacity: 1;
-    transition: all 0.4s;
-}
-
-.first-content img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.card:hover .first-content,
-.card:focus-visible .first-content {
-    height: 0;
-    opacity: 0;
-}
-
-/* Back: name, price, description */
-.second-content {
-    width: 100%;
-    height: 0;
-    opacity: 0;
-    padding: 0 1rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.5rem;
-    text-align: left;
-    overflow: hidden;
-    transition: all 0.4s;
-    transform: rotate(90deg) scale(-1);
-}
-
-.card:hover .second-content,
-.card:focus-visible .second-content {
-    height: 100%;
-    opacity: 1;
-    font-size: 1rem;
-    transform: rotate(0deg) scale(1);
-}
-
-.second-content h3 {
-    margin: 0;
-    font-size: 1.15em;
-    font-weight: 600;
-}
-
-.card__price {
-    margin: 0;
-    font-size: 1.1em;
-    font-weight: 600;
-}
-
-.card__desc {
-    margin: 0;
-    font-size: 0.9em;
-    font-weight: 400;
-    line-height: 1.5;
-}
-
-/* ================= RESPONSIVE ================= */
-@media (max-width: 1200px) {
-    .product-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 900px) {
-    .product-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 768px) {
-    .shop { grid-template-columns: 1fr; }
-    .shop__filters { display: none; }   /* show it again when you build filters */
-}
-
-
-
-
-
-
-
-
 
 /* ================= PRODUCT CARD ================= */
 .card {
@@ -913,4 +803,16 @@
     .shop__filters {
         display: block;
     }
+}
+
+
+/* ===== PRICE SLIDER FINISHING FIXES ===== */
+.price-filter .price-range-input input {
+    z-index: 2;
+    cursor: pointer;
+}
+
+.price-filter .price-range-input input::-webkit-slider-thumb,
+.price-filter .price-range-input input::-moz-range-thumb {
+    cursor: pointer;
 }
