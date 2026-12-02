@@ -26,7 +26,6 @@
         <h1 class="cart-title">Your Shopping Cart</h1>
 
         <div class="cart-actions">
-
             <button class="button" type="button">
                 <span class="button__text">Clear cart</span>
                 <span class="button__icon">
@@ -40,29 +39,35 @@
                     </svg>
                 </span>
             </button>
-
         </div>
 
         <div class="cart-layout">
 
+            <!-- CART PRODUCTS -->
             <section class="cart-items" id="cartItems">
                 <!-- Products will appear here -->
             </section>
 
-            <aside class="cart-summary">
+            <!-- RIGHT SIDE: SUMMARY + PRINTER -->
+            <div class="cart-summary-area">
 
-                <h2>Order Summary</h2>
+                <!-- ORDER SUMMARY CARD -->
+                <aside class="cart-summary">
 
-                <div class="cart-total">
-                    <span>Total:</span>
-                    <strong id="cartTotal">$0.00</strong>
-                </div>
+                    <h2>Order Summary</h2>
 
-                <button class="checkout-btn" onclick="showPrinter()">
-                    Proceed to Checkout
-                </button>
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <strong id="cartTotal">$0.00</strong>
+                    </div>
 
-                <!-- RECEIPT PRINTER -->
+                    <button class="checkout-btn" onclick="showPrinter()">
+                        Proceed to Checkout
+                    </button>
+
+                </aside>
+
+                <!-- PRINTER OUTSIDE THE SUMMARY CARD -->
                 <div class="wrapper" id="receiptPrinter">
 
                     <div class="printer"></div>
@@ -130,9 +135,8 @@
                     </div>
 
                 </div>
-                <!-- END RECEIPT PRINTER -->
 
-            </aside>
+            </div>
 
         </div>
 
