@@ -279,6 +279,59 @@ if (clearBtn) {
 
 
 
+
+// function showPrinter() {
+
+//     document.getElementById("receiptPrinter").style.display = "block";
+
+//     updateReceipt();
+
+// }
+
+
 function showPrinter() {
-    document.getElementById("receiptPrinter").style.display = "block";
+
+    let printer = document.getElementById("receiptPrinter");
+
+    printer.style.display = "block";
+
+    updateReceipt();
+
+    console.log("Printer opened");
+}
+
+
+
+
+
+
+
+
+
+function updateReceipt() {
+
+    let receiptItems = document.getElementById("receiptItems");
+
+    if (!receiptItems) return;
+
+    receiptItems.innerHTML = "";
+
+    cart.forEach(function (product) {
+
+        if (product.selected) {
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${product.name}</td>
+                <td>1 x</td>
+                <td>$${product.price.toFixed(2)}</td>
+            `;
+
+            receiptItems.appendChild(row);
+
+        }
+
+    });
+
 }
