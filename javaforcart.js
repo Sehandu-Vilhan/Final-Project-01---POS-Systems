@@ -271,3 +271,14 @@ if (clearBtn) {
 
     });
 }
+
+
+
+
+
+
+
+
+function showPrinter() {
+    document.getElementById("receiptPrinter").style.display = "block";
+}
