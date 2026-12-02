@@ -280,13 +280,13 @@ if (clearBtn) {
 
 
 
-// function showPrinter() {
+function showPrinter() {
 
-//     document.getElementById("receiptPrinter").style.display = "block";
+    document.getElementById("receiptPrinter").style.display = "block";
 
-//     updateReceipt();
+    updateReceipt();
 
-// }
+}
 
 
 function showPrinter() {
@@ -307,31 +307,40 @@ function showPrinter() {
 
 
 
-
 function updateReceipt() {
 
     let receiptItems = document.getElementById("receiptItems");
 
-    if (!receiptItems) return;
+    let html = "";
+    let total = 0;
 
-    receiptItems.innerHTML = "";
-
-    cart.forEach(function (product) {
+    cart.forEach(function(product) {
 
         if (product.selected) {
 
-            let row = document.createElement("tr");
+            total += product.price;
 
-            row.innerHTML = `
-                <td>${product.name}</td>
-                <td>1 x</td>
-                <td>$${product.price.toFixed(2)}</td>
+            html += `
+                <tr>
+                    <td>${product.name}</td>
+                    <td>1 x</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                </tr>
             `;
-
-            receiptItems.appendChild(row);
 
         }
 
     });
+
+    // total row at the end
+    html += `
+        <tr class="receipt-total">
+            <td>Total</td>
+            <td></td>
+            <td>$${total.toFixed(2)}</td>
+        </tr>
+    `;
+
+    receiptItems.innerHTML = html;
 
 }
