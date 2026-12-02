@@ -55,8 +55,84 @@
 
     <main class="shop">
 
-        <aside class="shop__filters" aria-label="Categories and filters">
-        </aside>
+
+
+<aside class="shop__filters">
+
+    <h2 class="filter-title">Filters</h2>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="filter-section">
+
+        <h3>Category</h3>
+
+        <label class="category-option">
+            <input class="category-checkbox" type="checkbox" value="Shirt" onclick="filterProducts()">
+            <span>Shirt</span>
+        </label>
+
+        <label class="category-option">
+            <input class="category-checkbox" type="checkbox" value="Pant" onclick="filterProducts()">
+            <span>Pant</span>
+        </label>
+
+        <label class="category-option">
+            <input class="category-checkbox" type="checkbox" value="Accessory" onclick="filterProducts()">
+            <span>Accessory</span>
+        </label>
+
+    </div>
+
+    <!-- PRICE FILTER -->
+    <div class="filter-section price-filter">
+
+        <h3>Price Range</h3>
+
+        <p>Use slider or enter min and max price</p>
+
+        <div class="price-input">
+
+            <div class="price-field">
+                <span>Min</span>
+                <input type="number" class="input-min" value="0">
+            </div>
+
+            <div class="price-separator">-</div>
+
+            <div class="price-field">
+                <span>Max</span>
+                <input type="number" class="input-max" value="100">
+            </div>
+
+        </div>
+
+        <div class="price-slider">
+            <div class="price-progress"></div>
+        </div>
+
+        <div class="price-range-input">
+
+            <input type="range" class="range-min"
+                   min="0" max="100" value="0" step="1">
+
+            <input type="range" class="range-max"
+                   min="0" max="100" value="100" step="1">
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+
+
+
+
+
+
+
 
         <section class="product-grid" aria-label="Products">
 
@@ -764,7 +840,7 @@ Enzo Jeans Mens Straight Leg Denim Trouser Belted Regular Fit Pants All UK Sizes
 
 
 
-
+    <script src="main.js"></script>
     <script src="javaforcart.js"></script>
 </body>
 

@@ -729,26 +729,188 @@
 
 
 
+/* ================= SHOP FILTERS ================= */
 
+.shop__filters {
+    background: #ffffff;
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 1px solid #e2e2e2;
+    height: fit-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
+.filter-title {
+    font-size: 1.3rem;
+    margin: 0 0 1.2rem;
+    color: #01053b;
+}
 
+.filter-section {
+    padding: 1rem 0;
+    border-top: 1px solid #e5e5e5;
+}
 
+.filter-section h3 {
+    font-size: 1rem;
+    margin: 0 0 1rem;
+    color: #222;
+}
 
+.category-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #333;
+}
 
+/* ================= CATEGORY CHECKBOX ================= */
 
+.category-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    border: 2px solid #01053b;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
 
+.category-checkbox::before {
+    content: "✔";
+    position: absolute;
+    top: -7px;
+    left: 2px;
+    font-size: 26px;
+    font-weight: bold;
+    color: rgb(255, 153, 0);
+    transform: scale(0);
+    transition: transform 0.2s ease-in-out;
+}
 
+.category-checkbox:checked::before {
+    animation: category-zoom 0.5s ease-in-out;
+    transform: scale(1);
+}
 
+@keyframes category-zoom {
+    0% { transform: scale(0); }
+    20% { transform: scale(1.5); }
+    40% { transform: scale(0.5); }
+    50% { transform: scale(1); }
+    70% { transform: scale(1.2); }
+    90% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+}
 
+/* ================= PRICE FILTER ================= */
 
+.price-filter p {
+    font-size: 0.8rem;
+    color: #777;
+    margin: -8px 0 15px;
+}
 
+.price-filter .price-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 15px 0 25px;
+}
 
+.price-filter .price-field {
+    display: flex;
+    align-items: center;
+    width: 45%;
+    gap: 5px;
+}
 
+.price-filter .price-field span {
+    font-size: 0.8rem;
+}
 
+.price-filter .price-field input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
 
+.price-filter .price-separator {
+    font-size: 1rem;
+    color: #777;
+}
 
+/* Slider track */
 
+.price-filter .price-slider {
+    height: 5px;
+    position: relative;
+    background: #ddd;
+    border-radius: 5px;
+}
 
+.price-filter .price-progress {
+    height: 100%;
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    border-radius: 5px;
+    background: #13a7dd;
+}
 
+/* Slider controls */
 
+.price-filter .price-range-input {
+    position: relative;
+    height: 5px;
+}
 
+.price-filter .price-range-input input {
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: -5px;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.price-filter .price-range-input input::-webkit-slider-thumb {
+    height: 17px;
+    width: 17px;
+    border-radius: 50%;
+    background: #13a7dd;
+    pointer-events: auto;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.price-filter .price-range-input input::-moz-range-thumb {
+    height: 17px;
+    width: 17px;
+    border: none;
+    border-radius: 50%;
+    background: #13a7dd;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .shop__filters {
+        display: block;
+    }
+}
