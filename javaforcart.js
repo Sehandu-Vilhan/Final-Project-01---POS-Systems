@@ -347,3 +347,5 @@ function updateReceipt() {
 
 
 gg
+getComputedStyletgtggt
+getComputedStyletgtggtgtg
