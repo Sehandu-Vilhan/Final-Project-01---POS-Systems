@@ -344,3 +344,11 @@ function updateReceipt() {
     receiptItems.innerHTML = html;
 
 }
+
+
+gg
+g
+ggg
+ggg
+g
+g
