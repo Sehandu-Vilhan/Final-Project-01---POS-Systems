@@ -347,8 +347,3 @@ function updateReceipt() {
 
 
 gg
-g
-ggg
-ggg
-g
-g
